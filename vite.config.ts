@@ -5,6 +5,28 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const vitePWA = VitePWA({
+  registerType: 'prompt',      
+  includeAssets: ['favicon.ico'],
+  manifest: {
+    name: 'Reverse Cloud',
+    short_name: 'RC',
+    description: '...',
+    theme_color: '#ffffff',
+    icons: [
+      { src: 'pwa-64x64.png',   sizes: '64x64',   type: 'image/png' },
+      { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  },
+  workbox: {
+    globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,imscc}'],
+    cleanupOutdatedCaches: true,
+  },
+  devOptions: { enabled: false },
+})
+
 // https://vite.dev/config/
 export default defineConfig({
   lint: {
@@ -140,7 +162,7 @@ export default defineConfig({
     sortPackageJson: false,
     ignorePatterns: [],
   },
-  plugins: lazyPlugins(() => [vue(), vueDevTools(), VitePWA()]),
+  plugins: lazyPlugins(() => [vue(), vueDevTools(), vitePWA]),
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
